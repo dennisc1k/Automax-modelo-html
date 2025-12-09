@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sua Empresa de Automação</title>
+
+    <style>
+    /* 1. Estiliza a barra de navegação principal */
+    nav {
+        background-color: #333; /* Cor de fundo escura */
+        padding: 0;
+    }
+
+    /* 2. Remove os marcadores de lista e paddings */
+    nav ul {
+        list-style-type: none; /* Remove os bullet points */
+        margin: 0;
+        padding: 0;
+        display: flex; /* CHAVE: Usa Flexbox para alinhar itens */
+        justify-content: flex-start; /* Alinha os links à esquerda */
+    }
+
+    /* 3. Estiliza cada item da lista (<li>) */
+    nav ul li {
+        margin: 0;
+    }
+
+    /* 4. Estiliza os links (<a>) */
+    nav ul li a {
+        display: block; /* Faz o link preencher todo o <li> */
+        color: white; /* Cor do texto */
+        text-align: center;
+        padding: 14px 20px;
+        text-decoration: none; /* Remove o sublinhado padrão do link */
+    }
+
+    /* 5. Efeito ao passar o mouse (hover) */
+    nav ul li a:hover {
+        background-color: #555; /* Mudar a cor ao passar o mouse */
+    }
+        /* 1. Estilo para o Background do Site Inteiro */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #3c3b3b; /* Cor de fundo de fallback */
+            background-size: cover;
+
+        }
+
+        header {
+            background-color: #000000; /* Azul primário */
+            color: rgb(255, 185, 44);
+            padding: 20px;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        /* Estilo para as Câmeras Interativas */
+        .cameras-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            
+        }
+
+        .camera-grid {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .camera-item {
+            cursor: pointer; /* Indica que é clicável */
+            width: 250px;
+            padding: 15px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            text-align: center;
+            
+        }
+
+        .camera-item:hover {
+            border-color: #000000;
+        }
+
+        .camera-item h3 {
+            margin-top: 5px;
+            color: #000000;
+        }
+
+        .camera-description {
+            margin-top: 10px;
+            padding: 10px;
+            background-color: #e9f7ff;
+            border: 1px solid #cce5ff;
+            border-radius: 4px;
+            font-size: 0.9em;
+            color: #000000;
+            display: none; /* Esconde a descrição por padrão */
+            text-align: left;
+        }
+
+        /* Estilo para a Lista Ordenada */
+        .best-sellers-section {
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .best-sellers-section ol {
+            padding-left: 20px;
+        }
+
+        .best-sellers-section li {
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .best-sellers-section li strong {
+            color: rgb(255, 185, 44); /* Cor verde para destaque */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Auto Max</h1>
+        <p>Soluções inteligentes para sua segurança e conforto.</p>
+    </header>
+     <nav>
+    <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="produtos.html">Produtos</a></li>
+        <li><a href="servicos.html">Serviços</a></li>
+        <li><a href="contato.html">Contato</a></li>
+    </ul>
+</nav>
+    <div class="container">
+
+        <section class="cameras-section">
+            <h2>🎥 Nossas Câmeras de Vigilância</h2>
+            <p>Clique em qualquer câmera para ver a descrição detalhada e suas especificações.</p>
+
+            <div class="camera-grid">
+                
+                <div class="camera-item" onclick="toggleDescription('cam1')">
+                    
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5-8NjmqWHE_POUvhO4glYi_hAdThQBFzmwg&s
+                " alt="Câmera Dome de Vigilância" style="width: 100%; max-height: 150px; border-radius: 6px; margin-bottom: 10px;">
+
+                    <h3>Câmera Dome Pro-HD</h3>
+
+                    <div id="cam1" class="camera-description">
+                        **Resolução:** 4MP (2560x1440). **Visão Noturna:** Infravermelho inteligente (30m). **Recursos:** Detecção de movimento e resistência à água (IP66). Ideal para ambientes internos e externos.
+                    </div>
+                </div>
+
+                <div class="camera-item" onclick="toggleDescription('cam2')">
+                    
+                <img src="https://static.vecteezy.com/system/resources/previews/019/616/489/non_2x/security-camera-illustration-png.png
+                " alt="Câmera Dome de Vigilância" style="width: 100%; max-height: 150px; border-radius: 6px; margin-bottom: 10px;">
+
+                    <h3>Câmera Bullet Wi-Fi</h3>
+                    <div id="cam2" class="camera-description">
+                        **Conectividade:** Wi-Fi 2.4GHz e 5GHz. **Áudio:** Microfone e alto-falante integrados (áudio bidirecional). **Instalação:** Fácil configuração via aplicativo móvel. Perfeita para monitoramento residencial.
+                    </div>
+                </div>
+
+                <div class="camera-item" onclick="toggleDescription('cam3')">
+                   <img src="https://backend.intelbras.com/sites/default/files/2023-03/imagem-taxonomia-camera-hdcvi.png
+                " alt="Câmera Dome de Vigilância" style="width: 100%; max-height: 150px; border-radius: 6px; margin-bottom: 9px;">
+ 
+                    <h3>Câmera PTZ 360°</h3>
+                    <div id="cam3" class="camera-description">
+                        **Zoom:** Óptico 10x. **Controle:** Panorâmico (360°), Inclinação e Zoom (PTZ). **Função:** Rastreamento automático de pessoas. Indicada para grandes áreas comerciais e industriais.
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <hr>
+
+        <section class="best-sellers-section">
+            <h2>⭐ Produtos Mais Vendidos</h2>
+            
+            <ol>
+                <li><strong>Kit Câmeras Wi-Fi:</strong> Conjunto de 4 câmeras bullet com NVR e 1TB de armazenamento.</li>
+                <li><strong>Fechadura Digital Biometrica:</strong> Acesso por digital, senha e aplicativo. Alta segurança e design moderno.</li>
+                <li><strong>Sensor de Presença Inteligente:</strong> Integração com assistentes de voz (Alexa/Google Home) e controle de iluminação.</li>
+                <li><strong>Central de Alarme Sem Fio:</strong> Fácil de instalar, monitoramento remoto e bateria de backup.</li>
+                <li><strong>Controlador de Irrigação Smart:</strong> Economize água programando a irrigação por app.</li>
+            </ol>
+        </section>
+
+    </div>
+
+    <script>
+        function toggleDescription(cameraId) {
+            const descriptionElement = document.getElementById(cameraId);
+            
+            // Verifica o estado atual de exibição e inverte
+            if (descriptionElement.style.display === 'block') {
+                descriptionElement.style.display = 'none'; // Esconde
+            } else {
+                // Fecha todas as outras descrições antes de abrir a atual (opcional)
+                const allDescriptions = document.querySelectorAll('.camera-description');
+                allDescriptions.forEach(desc => {
+                    if (desc.id !== cameraId) {
+                        desc.style.display = 'none';
+                    }
+                });
+                
+                descriptionElement.style.display = 'block'; // Mostra
+            }
+        }
+    </script>
+
+</body>
+</html>
